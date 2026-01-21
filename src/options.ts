@@ -144,6 +144,12 @@ export const options = new Command('mysa2mqtt')
       .helpGroup('MQTT')
   )
   .addOption(
+    new Option('--mqtt-temperature-command-qos <mqttTemperatureCommandQos>', 'QoS level for MQTT temperature command topic')
+      .env('M2M_MQTT_TEMPERATURE_COMMAND_QOS')
+      .argParser(parseRequiredInt)
+      .helpGroup('MQTT')
+  )
+  .addOption(
     new Option('--temperature-unit <temperatureUnit>', 'temperature unit (C or F)')
       .env('M2M_TEMPERATURE_UNIT')
       .choices(['C', 'F'])

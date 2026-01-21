@@ -100,7 +100,8 @@ async function main() {
         new PinoLogger(rootLogger.child({ module: 'thermostat', deviceId: device.Id })),
         firmwares.Firmware[device.Id],
         serialNumbers.get(device.Id),
-        options.temperatureUnit
+        options.temperatureUnit,
+        options.mqttTemperatureCommandQos
       )
   );
 

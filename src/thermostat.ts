@@ -84,7 +84,8 @@ export class Thermostat {
     private readonly logger: Logger,
     public readonly mysaDeviceFirmware?: FirmwareDevice,
     public readonly mysaDeviceSerialNumber?: string,
-    public readonly temperatureUnit?: 'C' | 'F'
+    public readonly temperatureUnit?: 'C' | 'F',
+    public readonly temperatureCommandQos?: number
   ) {
     const is_celsius = (temperatureUnit ?? 'C') === 'C';
 
@@ -123,7 +124,8 @@ export class Thermostat {
           precision: is_celsius ? 0.1 : 1.0,
           temp_step: is_celsius ? 0.5 : 1.0,
           temperature_unit: 'C',
-          optimistic: true
+          optimistic: true,
+          ...(this.temperatureCommandQos !== undefined && { qos: this.temperatureCommandQos })
         }
       },
       isAC
